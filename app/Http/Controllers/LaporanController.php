@@ -88,4 +88,39 @@ class LaporanController extends Controller
             'dataJurusan'
         ));
     }
+    public function export()
+{
+    $data = DB::table('presensi')
+        ->join('siswa', 'presensi.nis', '=', 'siswa.nis')
+        ->select('siswa.nama_siswa', 'presensi.tgl', 'presensi.jam_msk', 'presensi.id_status')
+        ->orderBy('presensi.tgl', 'desc')
+        ->get();
+
+    $filename = "laporan_absensi.csv";
+    $handle = fopen($filename, 'w+');
+
+    // Header CSV
+    fputcsv($handle, ['Nama Siswa', 'Tanggal', 'Jam Masuk', 'Status']);
+
+    foreach ($data as $row) {
+
+        // Konversi status
+        if ($row->id_status == 1) $status = 'Hadir';
+        elseif ($row->id_status == 2) $status = 'Izin';
+        elseif ($row->id_status == 3) $status = 'Sakit';
+        else $status = 'Lainnya';
+
+        fputcsv($handle, [
+            $row->nama_siswa,
+            $row->tgl,
+            $row->jam_msk ?? '--:--',
+            $status
+        ]);
+    }
+
+    fclose($handle);
+
+    return response()->download($filename)->deleteFileAfterSend(true);
+}
+
 }

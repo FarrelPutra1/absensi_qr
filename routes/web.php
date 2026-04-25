@@ -115,6 +115,8 @@ Route::get('/cek', function () {
 // ================= LAPORAN ADMIN =================
 Route::get('/admin/laporan', [LaporanController::class, 'index'])
     ->middleware(['auth.custom', 'admin']);
+    Route::get('/admin/laporan/export', [LaporanController::class, 'export'])
+    ->middleware(['auth.custom', 'admin']);
 
     // ================= PROFILE SISWA =================
     Route::get('/profile', [SiswaController::class, 'profile'])

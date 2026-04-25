@@ -14,6 +14,23 @@
     h2 { font-size: 32px; font-weight: 850; letter-spacing: -1.5px; color: white; margin-bottom: 5px; }
     .subtitle { color: #94a3b8; margin-bottom: 35px; font-size: 15px; }
 
+    /* BUTTON DOWNLOAD */
+    .btn-download {
+        display: inline-block;
+        margin-bottom: 20px;
+        padding: 10px 20px;
+        background: #10b981;
+        color: white;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+    .btn-download:hover {
+        background: #059669;
+        transform: translateY(-2px);
+    }
+
     /* STATS CARD REFINED */
     .stats-grid {
         display: grid;
@@ -77,6 +94,11 @@
         <p class="subtitle">Laporan aktivitas kehadiran siswa SMK 11 Malang secara real-time</p>
     </header>
 
+    <!-- 🔥 TOMBOL DOWNLOAD -->
+    <a href="/admin/laporan/export" class="btn-download">
+        ⬇ Download Laporan
+    </a>
+
     <div class="stats-grid">
         <div class="stat-card">
             <div class="stat-label">Total Siswa Terdaftar</div>
@@ -130,7 +152,6 @@
                         <td>{{ date('d M Y', strtotime($r->tgl)) }}</td>
                         <td>{{ $r->jam_msk ?? '--:--' }}</td>
                         <td>
-                            {{-- Penyesuaian Berdasarkan id_status (1=Hadir, 2=Izin, 3=Sakit) --}}
                             @if($r->id_status == 1)
                                 <span class="badge badge-hadir">Hadir</span>
                             @elseif($r->id_status == 2)
@@ -152,7 +173,6 @@
 <script>
     lucide.createIcons();
 
-    // LINE CHART - MULTI DATA (HADIR VS IZIN)
     const ctxLine = document.getElementById('lineChart').getContext('2d');
     new Chart(ctxLine, {
         type: 'line',
@@ -191,7 +211,6 @@
         }
     });
 
-    // DOUGHNUT CHART
     const ctxDoughnut = document.getElementById('doughnutChart').getContext('2d');
     new Chart(ctxDoughnut, {
         type: 'doughnut',
